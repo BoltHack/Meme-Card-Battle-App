@@ -1,3 +1,12 @@
+# Meme Card Battle — App
+
+Десктопная версия клиентской части игры **Meme Card Battle** на базе Tauri.
+
+> **Фронтенд-репозиторий:** [Meme-Card-Battle-Backend](https://github.com/BoltHack/Meme-Card-Battle-Frontend)
+> **Бэкенд-репозиторий:** [Meme-Card-Battle-Backend](https://github.com/BoltHack/Meme-Card-Battle-Backend)
+
+---
+
 ## Установка и настройка Tauri (десктоп-версия)
 
 Инструкция по добавлению **Tauri v2** в уже существующий фронтенд-проект (Vite, React, Vue, Next.js и др.).
