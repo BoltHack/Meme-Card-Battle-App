@@ -3,6 +3,7 @@
 Десктопная версия клиентской части игры **Meme Card Battle** на базе Tauri.
 
 > **Фронтенд-репозиторий:** [Meme-Card-Battle-Backend](https://github.com/BoltHack/Meme-Card-Battle-Frontend)
+
 > **Бэкенд-репозиторий:** [Meme-Card-Battle-Backend](https://github.com/BoltHack/Meme-Card-Battle-Backend)
 
 ---
