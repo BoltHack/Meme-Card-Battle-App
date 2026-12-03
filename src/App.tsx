@@ -37,6 +37,7 @@ const router = createBrowserRouter([
 
 function App() {
   useEffect(() => {
+    console.log("Проверка обновлений...");
     const checkForUpdates = async () => {
       try {
         const update = await check();
