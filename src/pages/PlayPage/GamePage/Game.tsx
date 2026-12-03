@@ -219,6 +219,10 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         if (!cardInfo) return;
         useCardIdRef.current = cardInfo?.id;
 
+        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
+        SoundFunctions.PlaySound_Play("btn_click_v6");
+        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.1);
+
         setSelectCard({
           menu_id: cardInfo.id,
           rarity: cardInfo.rarity,
@@ -234,6 +238,9 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       } else if (type === "useCard") {
         const useCardId = useCardIdRef.current;
         if (activePlayerCard === useCardId || !useCardId) return;
+
+        SoundFunctions.PlaySound_Play("btn_click_v6");
+        SoundFunctions.PlaySound_Game("card_select_v4");
 
         setIsOpenCardActionsMenu(false);
 
@@ -253,9 +260,17 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         });
         setSelectCard(initialCardState);
       } else if (type === "close") {
+        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
+        SoundFunctions.PlaySound_Play("btn_click_v6");
+        SoundFunctions.fixedVolumeSound("play", "menu_close", 0.1);
+
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);
       } else {
+        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
+        SoundFunctions.PlaySound_Play("btn_click_v6");
+        SoundFunctions.fixedVolumeSound("play", "menu_close", 0.1);
+        
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);
       }
