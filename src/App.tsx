@@ -1,31 +1,19 @@
 import {
   createBrowserRouter,
   RouterProvider,
-  Navigate
+  Navigate,
 } from "react-router-dom";
 
-import { check } from '@tauri-apps/plugin-updater';
-import { relaunch } from '@tauri-apps/plugin-process';
+import { check } from "@tauri-apps/plugin-updater";
+import { relaunch } from "@tauri-apps/plugin-process";
 
-export async function checkForUpdates() {
-  try {
-    const update = await check();
-    if (update) {
-      console.log(`Доступно обновление: ${update.version}`);
-      await update.downloadAndInstall();
-      await relaunch();
-    }
-  } catch (error) {
-    console.error("Ошибка при проверке обновлений:", error);
-  }
-}
-
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 
 import { SignInPage } from "./pages/AuthPage/SignIn.tsx";
 
 import { ErrorPage } from "./components/ErrorPage/Error.tsx";
 import { PlayPage } from "./pages/PlayPage/Play/Play.tsx";
+import { useEffect } from "react";
 
 const router = createBrowserRouter([
   {
@@ -48,6 +36,23 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+  useEffect(() => {
+    const checkForUpdates = async () => {
+      try {
+        const update = await check();
+        if (update) {
+          toast.success(`Доступно обновление: ${update.version}`);
+          await update.downloadAndInstall();
+          toast.success("Обновление готово. Перезапуск игры...");
+          await relaunch();
+        }
+      } catch (error: any) {
+        console.error("Ошибка при проверке обновлений:", error);
+      }
+    };
+
+    checkForUpdates();
+  }, []);
   return (
     <>
       <Toaster
