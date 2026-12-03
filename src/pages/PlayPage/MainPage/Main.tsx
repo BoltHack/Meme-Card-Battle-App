@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-// import { Helmet } from "react-helmet-async";
-// import toast from "react-hot-toast";
 
 import styles from "./Card.Main.module.css";
 
@@ -9,21 +7,6 @@ axios.defaults.withCredentials = true;
 axios.defaults.headers.common["api-access"] = "true";
 axios.defaults.headers.common["ngrok-skip-browser-warning"] = "true";
 axios.defaults.headers.common["skip_zrok_interstitial"] = "true";
-
-// import  "../../../api/api.ts";
-// import useContentRender from "../../../tools/ContentRender.ts";
-// import { LoadingPage } from "../../../components/LoadingPage/Loading.tsx";
-// import { ErrorPage } from "../../../components/ErrorPage/Error.tsx";
-
-// interface PlayerData {
-//   name: string;
-//   id: string;
-//   role: string;
-// }
-
-// interface TitleSettings {
-//   title: string;
-// }
 
 interface Props {
   isGameFound: boolean;
