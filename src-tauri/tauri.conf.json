@@ -41,7 +41,7 @@
   "plugins": {
     "updater": {
       "requireSignedVersion": true,
-	  "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENFOThFRjE4N0UxRTM5MjQKUldRa09SNStHTytZenNjcFpya3ZpQjFzQTAyb2VETlFIcnR1SjhqZ1pjNTdGWWtSb2g0NUNVSHQK",
+	  "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI1NEI2MTUwQzU0REM4RkEKUldUNnlFM0ZVR0ZMdGQ2UnJQVXdZdEplYWh6V2c1ZzJ4L0R6TVVBalRMZXByQXRDS3lVWmtMaS8K",
       "endpoints": [
         "https://github.com"
       ]
