@@ -33,6 +33,6 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "Meme Card Battle ${{ github.ref_name }}"
-          releaseBody: "Новая версия игры!"
+          releaseBody: "Meme Card Battle"
           releaseDraft: false
           prerelease: false
