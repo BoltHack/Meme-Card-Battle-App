@@ -3,6 +3,23 @@ import {
   RouterProvider,
   Navigate
 } from "react-router-dom";
+
+import { check } from '@tauri-apps/plugin-updater';
+import { relaunch } from '@tauri-apps/plugin-process';
+
+export async function checkForUpdates() {
+  try {
+    const update = await check();
+    if (update) {
+      console.log(`Доступно обновление: ${update.version}`);
+      await update.downloadAndInstall();
+      await relaunch();
+    }
+  } catch (error) {
+    console.error("Ошибка при проверке обновлений:", error);
+  }
+}
+
 import { Toaster } from "react-hot-toast";
 
 import { SignInPage } from "./pages/AuthPage/SignIn.tsx";

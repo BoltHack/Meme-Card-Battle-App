@@ -744,7 +744,24 @@ export const GamePage = ({ game_type, game_key }: Props) => {
     requestAnimationFrame(calculateFps);
   })();
 
+  const handleLaserActivation = () => {
+    SoundFunctions.BackgroundMusic_Stop_Game("game_background_music_v2");
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_preparation_s1");
+    }, 500);
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_s2");
+    }, 1500);
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_sound_s3");
+    }, 3000);
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_end_s4");
+    }, 6000);
+  };
+
   const handleGameOver = () => {
+    handleLaserActivation();
     setActiveScene(true);
     setTimeout(() => {
       setResultOverlay(true);
