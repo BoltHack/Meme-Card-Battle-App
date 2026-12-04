@@ -1,6 +1,6 @@
 # Meme Card Battle — App
 
-Десктопная версия клиентской части игры **Meme Card Battle** на базе **Tauri v2**.
+Десктопная версия клиентской части игры **Meme Card Battle** на базе **Tauri v2** с поддержкой автоматического обновления через **GitHub Releases**.
 
 > **Фронтенд-репозиторий:** [Meme-Card-Battle-Frontend](https://github.com/BoltHack/Meme-Card-Battle-Frontend)  
 > **Бэкенд-репозиторий:** [Meme-Card-Battle-Backend](https://github.com/BoltHack/Meme-Card-Battle-Backend)
@@ -27,8 +27,8 @@
 
 1. **Клонируйте репозиторий и перейдите в папку проекта:**
    ```bash
-   git clone <URL_ВАШЕГО_РЕПОЗИТОРИЯ>
-   cd <ПАПКА_ПРОЕКТА>
+   git clone https://github.com/BoltHack/Meme-Card-Battle-App
+   cd Meme-Card-Battle-App
    ```
 
 2. **Установите JS-зависимости:**
@@ -59,9 +59,10 @@ npm run tauri build
 
 ## Полезная информация по разработке
 
-* **Конфигурация окна:** Размеры окна, полноэкранный режим и другие параметры настраиваются в `src-tauri/tauri.conf.json` (раздел `app.windows`).
-* **Обновление иконок:** Чтобы перегенерировать иконки для всех платформ, поместите квадратный логотип (`1024x1024.png`) и выполните:
+* **Конфигурация окна:** Размеры, полноэкранный режим и другие параметры задаются в `src-tauri/tauri.conf.json` (блок `app.windows`).
+* **Автоматические обновления (Tauri Updater):** Для настройки автообновлений из собственного форка укажите ссылку на ваш `latest.json` в `plugins.updater.endpoints` и обновите `pubkey`.
+* **Обновление иконок:** Для генерации иконок под все платформы положите исходный файл `1024x1024.png` и выполните:
   ```bash
   npm run tauri icon путь/к/логотипу.png
   ```
-* **CORS на бэкенде:** В релизной сборке приложение отправляет запросы с протоколов `tauri://localhost` и `http://tauri.localhost` — они должны быть разрешены в настройках CORS сервера.
+* **CORS на бэкенде:** В релизе запросы идут с `tauri://localhost` и `http://tauri.localhost` — добавьте их в белый список CORS на сервере.
