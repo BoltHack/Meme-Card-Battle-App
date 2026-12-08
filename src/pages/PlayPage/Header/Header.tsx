@@ -42,8 +42,12 @@ export const Header = ({ activeTab, userInfo }: Props) => {
       const isNowFull = document.fullscreenElement !== null;
       if (isNowFull) {
         setIsFullScreen(true);
+        document.querySelector("main")?.classList.add("is-fullscreen");
       } else {
         setIsFullScreen(false);
+        document
+          .querySelector("main")
+          ?.classList.remove("is-fullscreen");
       }
     };
 

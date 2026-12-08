@@ -127,7 +127,7 @@ export default function usePageRender<T extends Record<string, any>>(
           setError({
             code: status || 502,
             message:
-              "Сервер временно недоступен. Пожалуйста, повторите попытку позже.",
+              "Сервер временно недоступен. Повторите попытку позже.",
           });
           return;
         }

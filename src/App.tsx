@@ -4,6 +4,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import { getVersion } from "@tauri-apps/api/app";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 
@@ -37,9 +38,11 @@ const router = createBrowserRouter([
 
 function App() {
   useEffect(() => {
-    console.log("поиск обновлений...");
     const checkForUpdates = async () => {
       try {
+        const currentVersion = await getVersion();
+        console.log(`Текущая версия программы: ${currentVersion}`);
+
         const update = await check();
         if (update) {
           toast.success(`Доступно обновление: ${update.version}`);
