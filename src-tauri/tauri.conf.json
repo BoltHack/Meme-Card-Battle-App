@@ -1,7 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "meme-card-battle",
-  "version": "0.1.9",
+  "productName": "Meme Card Battle",
+  "mainBinaryName": "meme-card-battle",
+  "version": "0.1.10",
   "identifier": "com.memecardbattle.dev",
   "build": {
     "frontendDist": "../dist",
@@ -24,9 +25,9 @@
     }
   },
   "bundle": {
-	"createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": true,
     "active": true,
-    "targets": "all",
+    "targets": ["nsis"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -41,7 +42,7 @@
   "plugins": {
     "updater": {
       "requireSignedVersion": true,
-	  "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI1NEI2MTUwQzU0REM4RkEKUldUNnlFM0ZVR0ZMdGQ2UnJQVXdZdEplYWh6V2c1ZzJ4L0R6TVVBalRMZXByQXRDS3lVWmtMaS8K",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEI1NEI2MTUwQzU0REM4RkEKUldUNnlFM0ZVR0ZMdGQ2UnJQVXdZdEplYWh6V2c1ZzJ4L0R6TVVBalRMZXByQXRDS3lVWmtMaS8K",
       "endpoints": [
         "https://github.com/BoltHack/Meme-Card-Battle-App/releases/latest/download/latest.json"
       ]

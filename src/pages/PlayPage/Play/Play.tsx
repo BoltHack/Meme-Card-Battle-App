@@ -459,6 +459,18 @@ export const PlayPage = () => {
     });
   }, []);
 
+  useEffect(() => {
+    const handleAction = (e: Event) => {
+      if (e.type === "contextmenu") e.preventDefault();
+    };
+
+    window.addEventListener("contextmenu", handleAction);
+
+    return () => {
+      window.removeEventListener("contextmenu", handleAction);
+    };
+  }, []);
+
   if (loading) return <LoadingPage />;
   if (error) return <ErrorPage error={error} />;
 

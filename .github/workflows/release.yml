@@ -32,7 +32,8 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: "Meme Card Battle ${{ github.ref_name }}"
+          releaseName: "meme-card-battle ${{ github.ref_name }}"
           releaseBody: "Meme Card Battle"
+          assetNamePattern: "meme-card-battle_[version]_[arch][setup].[ext]"
           releaseDraft: false
           prerelease: false
