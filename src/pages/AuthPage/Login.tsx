@@ -178,13 +178,6 @@ export const LoginPage = ({
               <span>Войти</span>
             )}
           </button>
-          <hr />
-          <a
-            className={styles["btn-other"]}
-            onClick={() => toast.error("Функция находится в разработке.")}
-          >
-            Я забыл пароль от аккаунта
-          </a>
         </div>
       </form>
     </>

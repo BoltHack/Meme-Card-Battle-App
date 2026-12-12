@@ -164,14 +164,6 @@ export const SignInPage = ({ title }: TitleSettings) => {
               </div>
             </div>
 
-            <a
-              href="#"
-              className={styles["more-options"]}
-              onClick={() => toast.error("Функция находится в разработке.")}
-            >
-              Просмотреть другие варианты
-            </a>
-
             <p className={styles["terms"]}>
               Продолжая, вы принимаете{" "}
               <a
@@ -191,17 +183,6 @@ export const SignInPage = ({ title }: TitleSettings) => {
               </a>
               .
             </p>
-
-            <hr />
-
-            <div style={{ marginTop: "20px" }}></div>
-
-            <button
-              className={styles["btn-other"]}
-              onClick={() => toast.error("Функция находится в разработке.")}
-            >
-              Регистрация для команд / клубов
-            </button>
           </div>
         ) : modalType === "login" ? (
           <LoginPage

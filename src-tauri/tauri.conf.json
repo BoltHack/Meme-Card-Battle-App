@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Meme Card Battle",
   "mainBinaryName": "meme-card-battle",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "identifier": "com.memecardbattle.dev",
   "build": {
     "frontendDist": "../dist",
