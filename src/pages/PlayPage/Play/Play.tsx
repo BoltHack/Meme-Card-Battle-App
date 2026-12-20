@@ -14,6 +14,7 @@ axios.defaults.headers.common["api-access"] = "true";
 axios.defaults.headers.common["ngrok-skip-browser-warning"] = "true";
 axios.defaults.headers.common["skip_zrok_interstitial"] = "true";
 
+import api from "../../../api/api.ts";
 import usePageRender from "../../../tools/PageRender.ts";
 
 import { Header } from "../Header/Header.tsx";
@@ -32,9 +33,10 @@ import { FriendListMenu } from "../FriendListMenu/Menu.tsx";
 
 import { ScreenClickPage } from "../ScreenClickPage/ScreenClick.tsx";
 
+import { GamePassiveScripts } from "../../../tools/global_scripts/GamePassiveScripts.tsx";
+
 import { SoundsPlayer } from "../../../tools/global_scripts/SoundsPlayer";
 import { SoundFunctions } from "../../../tools/global_scripts/SoundsPlayer.tsx";
-import api from "../../../api/api.ts";
 
 let play_game_type = "";
 let play_game_key = "";
@@ -80,7 +82,9 @@ export const PlayPage = () => {
 
   const [friendsMenu, setFriendsMenu] = useState<boolean | false>(false);
 
-  const { data, loading, error, socket } = usePageRender(`${api.API_BACKEND_URL}/play/play`);
+  const { data, loading, error, socket } = usePageRender(
+    `${api.API_BACKEND_URL}/play/play`,
+  );
 
   useEffect(() => {
     playFunctions.handleChangeTab = (tab: string) => {
@@ -486,6 +490,7 @@ export const PlayPage = () => {
       </Helmet>
 
       <SoundsPlayer />
+      <GamePassiveScripts />
 
       {isGameFound && (
         <div

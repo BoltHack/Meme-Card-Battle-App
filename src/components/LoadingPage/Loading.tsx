@@ -7,6 +7,8 @@ import styles from "./Card.Loading.module.css";
 
 import usePageRender from "../../tools/PageRender.ts";
 
+import { GamePassiveScripts } from "../../tools/global_scripts/GamePassiveScripts.tsx";
+
 export const LoadingPage = () => {
   const navigate = useNavigate();
   const pageLocation = useLocation();
@@ -61,6 +63,9 @@ export const LoadingPage = () => {
 
   return (
     <div className={styles["body-wrapper"]}>
+      
+      <GamePassiveScripts />
+
       <div className={styles["parallax-wrapper"]}>
         <Helmet>
           <title>

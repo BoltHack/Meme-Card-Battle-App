@@ -25,15 +25,9 @@ export const MainPage = ({ isGameFound }: Props) => {
     },
   };
 
-  // const navigate = useNavigate();
-
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // const { contentLoading, contentError } = useContentRender(
-  //   `/play/`,
-  // );
 
   const findGame = (type: string) => {
     SoundFunctions.PlaySound_Play("btn_click_v2");

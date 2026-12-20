@@ -13,12 +13,10 @@ axios.defaults.headers.common["api-access"] = "true";
 axios.defaults.headers.common["ngrok-skip-browser-warning"] = "true";
 axios.defaults.headers.common["skip_zrok_interstitial"] = "true";
 
+import api from "../../api/api.ts";
 import usePageRender from "../../tools/PageRender.ts";
-
 import { ErrorPage } from "../../components/ErrorPage/Error.tsx";
 import { LoadingPage } from "../../components/LoadingPage/Loading.tsx";
-import api from "../../api/api.ts";
-import toast from "react-hot-toast";
 
 interface TitleSettings {
   title: string;
@@ -92,6 +90,7 @@ export const SignInPage = ({ title }: TitleSettings) => {
       <Helmet>
         <title>{title}</title>
       </Helmet>
+
       <div className={styles["overlay"]}></div>
 
       <div className={styles["auth-modal"]}>

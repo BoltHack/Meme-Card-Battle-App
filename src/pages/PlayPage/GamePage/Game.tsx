@@ -18,6 +18,7 @@ import toast from "react-hot-toast";
 import { Game_Menus } from "./Game_Menus.tsx";
 import { Game_CardDesk } from "./Game_CardDesk.tsx";
 
+import api from "../../../api/api.ts";
 import usePageRender from "../../../tools/PageRender.ts";
 import { ErrorPage } from "../../../components/ErrorPage/Error.tsx";
 import { LoadingPage } from "../../../components/LoadingPage/Loading.tsx";
@@ -85,9 +86,10 @@ interface Props {
 
 import { playFunctions } from "../Play/Play.tsx";
 
+import { GamePassiveScripts } from "../../../tools/global_scripts/GamePassiveScripts.tsx";
+
 import { SoundsPlayer } from "../../../tools/global_scripts/SoundsPlayer";
 import { SoundFunctions } from "../../../tools/global_scripts/SoundsPlayer.tsx";
-import api from "../../../api/api.ts";
 
 export const GameFunctions = {
   leaveGame_menu: (type: boolean) => {
@@ -835,6 +837,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       </Helmet>
 
       <SoundsPlayer />
+      <GamePassiveScripts />
 
       {/* <button className={laser_styles["laser-btn"]} onClick={test}>
         ⚡ Запустить лазер

@@ -46,14 +46,11 @@
      API_BASE_URL: "your_base_url",         // адрес базы данных, например http://localhost:3000
      API_BACKEND_URL: "your_backend_url",   // адрес бэкенда, например http://localhost:3000
      API_SOCKET_URL: "your_socket_url",     // адрес веб-сокета, например http://localhost:3000
-     API_FRONTEND_URL: "your_frontend_url", // адрес веб-сокета, например http://localhost:5173
+     API_FRONTEND_URL: "your_frontend_url", // адрес браузерного фронтенда, например http://localhost:5173
    };
 
    export default api;
    ```
-
-   > [!ВАЖНО]
-   > Значение `API_FRONTEND_URL` должно совпадать с адресом, указанным в поле `"devUrl"` в файле `src-tauri/tauri.conf.json`.
 
 4. **Запустите приложение в режиме разработки:**
    Команда автоматически поднимет фронтенд-сервер и откроет нативное окно приложения с поддержкой Hot-Reload.
