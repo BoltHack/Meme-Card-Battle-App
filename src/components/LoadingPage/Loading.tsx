@@ -1,33 +1,36 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Cookies from "js-cookie";
 
 import styles from "./Card.Loading.module.css";
 
+import axios from "axios";
+axios.defaults.withCredentials = true;
+axios.defaults.headers.common["api-access"] = "true";
+axios.defaults.headers.common["ngrok-skip-browser-warning"] = "true";
+axios.defaults.headers.common["skip_zrok_interstitial"] = "true";
+
+import api from "../../api/api.ts";
 import usePageRender from "../../tools/PageRender.ts";
 
-import { GamePassiveScripts } from "../../tools/global_scripts/GamePassiveScripts.tsx";
-
 export const LoadingPage = () => {
-  const navigate = useNavigate();
   const pageLocation = useLocation();
 
   const [isRefetch, setIsRefetch] = useState<boolean | false>(false);
   const currentUrl = useRef<string | null>(null);
 
-  const targetUrl = isRefetch ? `/api${pageLocation.pathname}` : null;
+  const targetUrl = isRefetch ? `${api.API_BACKEND_URL}/api${pageLocation.pathname}` : null;
 
   const { data, loading, url, refetch } = usePageRender(
     currentUrl.current !== null ? currentUrl.current : targetUrl!,
   );
 
-  const active_session = sessionStorage.getItem("active_session");
-  const active_session_cookies = Cookies.get("active_session");
-
   currentUrl.current = url;
 
   useEffect(() => {
+    setIsRefetch(false);
+
     const checkFetchStatus = setTimeout(() => {
       setIsRefetch(true);
     }, 5000);
@@ -40,6 +43,10 @@ export const LoadingPage = () => {
 
     const interval = setInterval(() => {
       refetch();
+
+      const active_session = sessionStorage.getItem("active_session");
+      const active_session_cookies = Cookies.get("active_session");
+
       if (!active_session && !active_session_cookies) {
         const session_id = crypto.randomUUID();
         sessionStorage.setItem("active_session", session_id);
@@ -47,7 +54,7 @@ export const LoadingPage = () => {
           expires: new Date(new Date().getTime() + 15 * 60 * 1000),
           path: "/",
           secure: true,
-          sameSite: "strict",
+          sameSite: "none",
         });
       }
     }, 5000);
@@ -57,22 +64,15 @@ export const LoadingPage = () => {
 
   useEffect(() => {
     if (data && !loading) {
-      navigate(0);
+      window.location.reload();
     }
   }, [data, loading]);
 
   return (
     <div className={styles["body-wrapper"]}>
-      
-      <GamePassiveScripts />
-
       <div className={styles["parallax-wrapper"]}>
         <Helmet>
-          <title>
-            {window.location.pathname === "/play"
-              ? "Meme Card Battle"
-              : "Загрузка"}
-          </title>
+          <title>Meme Card Battle</title>
         </Helmet>
 
         <div className={styles["smoke-glow smoke-red"]}></div>
@@ -122,11 +122,7 @@ export const LoadingPage = () => {
 
         <div className={styles["epic-title"]}>
           <h1>MCB</h1>
-          <p>
-            {!active_session && !active_session_cookies
-              ? "Проверка подключения"
-              : "Загрузка данных"}
-          </p>
+          <p>{isRefetch ? "Проверка подключения" : "Загрузка данных"}</p>
           <div className={styles["loader"]}></div>
         </div>
       </div>

@@ -199,34 +199,6 @@ export const SignInPage = ({ title }: TitleSettings) => {
           ""
         )}
       </div>
-      <footer>
-        <div className={styles["footer-container"]}>
-          <div className={styles["footer-content"]}>
-            <div className={styles["footer-item"]}>
-              <span>
-                <a
-                  href={`${api.API_FRONTEND_URL}/documents/privacy-policy`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Политика конфиденциальности
-                </a>
-              </span>
-            </div>
-            <div className={styles["footer-item"]}>
-              <span>
-                <a
-                  href={`${api.API_FRONTEND_URL}/documents/terms-of-use`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Условия использования
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

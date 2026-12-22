@@ -78,28 +78,33 @@ export const CasesPage = () => {
   };
   const [rewardCard, setRewardCard] = useState(initialCardState);
 
-  const { contentData, contentLoading, contentError } =
-    useContentRender(`${api.API_BACKEND_URL}/play/cases`);
+  const { contentData, contentLoading, contentError } = useContentRender(
+    `${api.API_BACKEND_URL}/play/cases`,
+  );
 
   const handleSetCurrentCase = (caseId: string) => {
     if (caseId === currentCase) return;
 
     setCurrentCase(caseId);
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
   };
 
   const getCaseContent = async (case_id: string) => {
-    SoundFunctions.fixedVolumeSound("play", "btn_click_v5", 0.2);
-    SoundFunctions.PlaySound_Play("btn_click_v6");
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.PlaySound("button", "btn_click_v6");
     setTimeout(() => setCaseContentLoading(true), 100);
     try {
-      const response = await axios.post(`${api.API_BACKEND_URL}/play/case/${case_id}/content/get`, {
-        withCredentials: true,
-      });
+      const response = await axios.post(
+        `${api.API_BACKEND_URL}/play/case/${case_id}/content/get`,
+        {
+          withCredentials: true,
+        },
+      );
 
       if (response.status === 200) {
         setCaseContentLoading(false);
-        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.2);
+        SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
+        SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
         setCaseContent(response.data.content);
       }
 
@@ -115,8 +120,8 @@ export const CasesPage = () => {
   };
 
   const closeContentMenu = () => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
-    SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.4);
+    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.4);
     setCaseContent([]);
   };
 
@@ -124,9 +129,12 @@ export const CasesPage = () => {
     setLoadingBtn(true);
     if (isOpenCase !== "") return;
     try {
-      const response = await axios.post(`${api.API_BACKEND_URL}/play/case/${case_id}/open`, {
-        withCredentials: true,
-      });
+      const response = await axios.post(
+        `${api.API_BACKEND_URL}/play/case/${case_id}/open`,
+        {
+          withCredentials: true,
+        },
+      );
 
       if (response.data?.success) {
         setLoadingBtn(false);
@@ -166,17 +174,17 @@ export const CasesPage = () => {
   };
 
   const openContainer = (case_id: string) => {
-    SoundFunctions.PlaySound_Play("open_case");
+    SoundFunctions.PlaySound("case", "open_case");
     setIsOpenCase(case_id);
     setMenuType("open");
     setTimeout(() => {
       setReward(true);
-      SoundFunctions.PlaySound_Play("open_case_result");
+      SoundFunctions.PlaySound("case", "open_case_result");
     }, 1000);
   };
 
   const handleClaim = () => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     setMenuType("close");
     setIsOpenCase("");
     setTimeout(() => setReward(false), 1000);
@@ -404,7 +412,9 @@ export const CasesPage = () => {
                         <div className={CardsDesign_styles["card-artwork"]}>
                           <div
                             className={CardsDesign_styles["card-artwork-img"]}
-                            style={{ backgroundImage: `url("${api.API_BASE_URL}/${cs.avatar}")` }}
+                            style={{
+                              backgroundImage: `url("${api.API_BASE_URL}/${cs.avatar}")`,
+                            }}
                           ></div>
                           {/* <img src={`/${cs.avatar}`} alt="artwork" /> */}
                         </div>

@@ -94,7 +94,7 @@ export const ProfilePage = () => {
 
         setFile(null);
 
-        SoundFunctions.PlaySound_Play("success_notification");
+        SoundFunctions.PlaySound("notification", "success_notification");
         toast.success(response.data.success);
       }
 

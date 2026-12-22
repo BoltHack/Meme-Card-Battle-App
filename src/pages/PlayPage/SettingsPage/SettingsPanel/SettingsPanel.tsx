@@ -43,8 +43,9 @@ export const SettingsPage = () => {
     createdAt: "",
   });
 
-  const { contentData, contentLoading, contentError } =
-    useContentRender(`${api.API_BACKEND_URL}/play/settings`);
+  const { contentData, contentLoading, contentError } = useContentRender(
+    `${api.API_BACKEND_URL}/play/settings`,
+  );
 
   const getRegisterDate = (date: string) => {
     return new Date(date).toLocaleString("ru-RU", {
@@ -73,7 +74,7 @@ export const SettingsPage = () => {
   const handleSetActiveTab = (tab: string) => {
     if (tab === activeTab) return;
     SoundFunctions.fixedVolumeSound("play", "value_change", 0.2);
-    SoundFunctions.PlaySound_Play("btn_click");
+    SoundFunctions.PlaySound("button", "btn_click");
     setActiveTab(tab);
   };
 
@@ -108,7 +109,10 @@ export const SettingsPage = () => {
           <div className={styles["profile-section"]}>
             {/* <div className={styles["avatar"]}></div> */}
             {userInfo.avatar !== "" ? (
-              <img src={`${api.API_BASE_URL}/${userInfo.avatar}`} className={styles["avatar"]} />
+              <img
+                src={`${api.API_BASE_URL}/${userInfo.avatar}`}
+                className={styles["avatar"]}
+              />
             ) : (
               <div className={styles["avatar"]}></div>
             )}

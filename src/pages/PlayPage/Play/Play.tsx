@@ -95,8 +95,8 @@ export const PlayPage = () => {
         console.log("Предыдущая вкладка:", prevTab);
         console.log("Новая вкладка:", tab);
 
-        SoundFunctions.fixedVolumeSound("play", "btn_click_v3", 0.02);
-        SoundFunctions.fixedVolumeSound("play", "btn_click_v4", 0.5);
+        SoundFunctions.fixedVolumeSound("button", "btn_click_v3", 0.02);
+        SoundFunctions.fixedVolumeSound("button", "btn_click_v4", 0.5);
 
         sessionStorage.setItem("active_tab", tab);
         return tab;
@@ -136,7 +136,7 @@ export const PlayPage = () => {
           player_id: data?.id,
         });
 
-        SoundFunctions.PlaySound_Play("game_searching_menu_open");
+        SoundFunctions.PlaySound("game_searching_menu_open");
         gameFoundTimerStart();
       } else if (type === "cancel") {
         setIsGameSearchMenu(false);
@@ -151,7 +151,7 @@ export const PlayPage = () => {
           player_id: data?.id,
         });
 
-        SoundFunctions.PlaySound_Play("game_searching_menu_close");
+        SoundFunctions.PlaySound("game_searching_menu_close");
       } else {
         setIsGameSearchMenu(false);
 
@@ -184,7 +184,7 @@ export const PlayPage = () => {
 
         console.log("Успешный logout!");
         toast.dismiss();
-        SoundFunctions.PlaySound_Play("success_notification");
+        SoundFunctions.PlaySound("notification", "success_notification");
         toast.success(data.success || "Вы вышли из системы");
 
         localStorage.removeItem("token");
@@ -221,12 +221,13 @@ export const PlayPage = () => {
 
   useEffect(() => {
     playFunctions.toggleFriendsMenu = (type: boolean) => {
-      SoundFunctions.fixedVolumeSound("play", "btn_click_v5", 0.2);
-      SoundFunctions.PlaySound_Play("btn_click_v6");
+      SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+      SoundFunctions.PlaySound("button", "btn_click_v6");
       if (type) {
-        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.2);
+        SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
+        SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
       } else {
-        SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.4);
+        SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.4);
       }
       setFriendsMenu(type);
     };
@@ -426,7 +427,7 @@ export const PlayPage = () => {
           avatar: inviterData.avatar,
         });
         setInviteMenu(true);
-        SoundFunctions.PlaySound_Play("battle_invite");
+        SoundFunctions.PlaySound("play", "battle_invite");
       }
 
       if (notificationTimeoutRef.current)

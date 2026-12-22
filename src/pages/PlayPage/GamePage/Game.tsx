@@ -188,11 +188,12 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       }
 
       if (type) {
-        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.2);
+        SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
+        SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
         setIsClosingGameCardsMenu(false);
         setIsOpenGameCardsMenu(true);
       } else {
-        SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.4);
+        SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.4);
         setIsClosingGameCardsMenu(true);
         timeoutRef.current = window.setTimeout(() => {
           setIsOpenGameCardsMenu(false);
@@ -221,9 +222,9 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         if (!cardInfo) return;
         useCardIdRef.current = cardInfo?.id;
 
-        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
-        SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.3);
+        SoundFunctions.fixedVolumeSound("card", "battle_card_select_menu", 0.2);
+        SoundFunctions.PlaySound("button", "btn_click_v6");
+        SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.3);
 
         setSelectCard({
           menu_id: cardInfo.id,
@@ -241,9 +242,9 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         const useCardId = useCardIdRef.current;
         if (activePlayerCard === useCardId || !useCardId) return;
 
-        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
-        SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.PlaySound_Game("card_select_v4");
+        SoundFunctions.fixedVolumeSound("card", "battle_card_select_menu", 0.2);
+        SoundFunctions.PlaySound("button", "btn_click_v6");
+        SoundFunctions.PlaySound("card", "card_select_v4");
 
         setIsOpenCardActionsMenu(false);
 
@@ -263,16 +264,16 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         });
         setSelectCard(initialCardState);
       } else if (type === "close") {
-        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
-        SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.3);
+        SoundFunctions.fixedVolumeSound("card", "battle_card_select_menu", 0.2);
+        SoundFunctions.PlaySound("button", "btn_click_v6");
+        SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.3);
 
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);
       } else {
-        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
-        SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.3);
+        SoundFunctions.fixedVolumeSound("card", "battle_card_select_menu", 0.2);
+        SoundFunctions.PlaySound("button", "btn_click_v6");
+        SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.3);
 
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);
@@ -547,7 +548,11 @@ export const GamePage = ({ game_type, game_key }: Props) => {
     socket.on("error_handler", (message) => {
       toast.dismiss();
       toast.error(message);
-      SoundFunctions.fixedVolumeSound("game", "error_notification", 0.4);
+      SoundFunctions.fixedVolumeSound(
+        "notification",
+        "error_notification",
+        0.4,
+      );
 
       // if (bodyLoader) {
       setBodyLoader(false);
@@ -598,7 +603,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
 
       if (type === "timer") {
         if (gameData.timer === 5) {
-          SoundFunctions.PlaySound_Game("versus_zoom");
+          SoundFunctions.PlaySound("button", "versus_zoom");
         }
         if (gameData.timer === 0) {
           setVersusCards(null);
@@ -620,7 +625,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
           } else {
             setDamageAnimation(null);
             SoundFunctions.fixedVolumeSound("game", "battle_damage_draw", 0.8);
-            SoundFunctions.PlaySound_Game("battle_damage_draw_v2");
+            SoundFunctions.PlaySound("battle_damage_draw_v2");
           }
         }
 
@@ -670,7 +675,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
 
     const handleReadyState = (type: string) => {
       if (type === "user_ready") {
-        SoundFunctions.PlaySound_Play("success_notification");
+        SoundFunctions.PlaySound("notification", "success_notification");
         toast.success("К гою готов!");
         setIsReady(true);
       } else if (type === "game_start") {
@@ -780,15 +785,15 @@ export const GamePage = ({ game_type, game_key }: Props) => {
 
   const handleLaserActivation = () => {
     SoundFunctions.BackgroundMusic_Stop_Game("game_background_music_v2");
-    SoundFunctions.PlaySound_Game("laser_shot_preparation_s1");
+    SoundFunctions.PlaySound("laser", "laser_shot_preparation_s1");
     setTimeout(() => {
-      SoundFunctions.PlaySound_Game("laser_shot_s2");
+      SoundFunctions.PlaySound("laser", "laser_shot_s2");
     }, 1500);
     setTimeout(() => {
-      SoundFunctions.PlaySound_Game("laser_shot_sound_s3");
+      SoundFunctions.PlaySound("laser", "laser_shot_sound_s3");
     }, 3000);
     setTimeout(() => {
-      SoundFunctions.PlaySound_Game("laser_shot_end_s4");
+      SoundFunctions.PlaySound("laser", "laser_shot_end_s4");
     }, 6000);
   };
 
@@ -804,7 +809,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
   };
 
   const handleReadyForBattle = () => {
-    SoundFunctions.PlaySound_Game("ready_btn_click");
+    SoundFunctions.PlaySound("ready_btn_click");
     setReadyStateLoading(true);
     socket.emit("check_user_ready_state_server", {
       player_id: data?.id,

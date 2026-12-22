@@ -145,9 +145,12 @@ export const CollectionPage = () => {
 
   const handleGetCards = async (cards_category: string) => {
     try {
-      const response = await axios.post(`${api.API_BACKEND_URL}/play/cards/get/${cards_category}`, {
-        withCredentials: true,
-      });
+      const response = await axios.post(
+        `${api.API_BACKEND_URL}/play/cards/get/${cards_category}`,
+        {
+          withCredentials: true,
+        },
+      );
 
       console.log("response", response.data);
 
@@ -168,7 +171,7 @@ export const CollectionPage = () => {
     if (category === cardsCategory) return;
 
     setCardsCategory(category);
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
   };
 
   useEffect(() => {

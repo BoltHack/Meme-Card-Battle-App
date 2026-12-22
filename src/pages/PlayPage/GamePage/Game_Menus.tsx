@@ -102,7 +102,11 @@ export const Game_Menus = ({
     if ([...cardsList].includes(menu_id)) {
       toast.dismiss();
       toast.error("Вы уже выбрали эту карту.");
-      SoundFunctions.fixedVolumeSound("game", "error_notification", 0.4);
+      SoundFunctions.fixedVolumeSound(
+        "notification",
+        "error_notification",
+        0.4,
+      );
       return;
     }
 
@@ -115,13 +119,13 @@ export const Game_Menus = ({
       card_id: card_id,
       menu_id: menu_id,
     });
-    SoundFunctions.PlaySound_Game("card_select_v4");
+    SoundFunctions.PlaySound("card", "card_select_v4");
   };
 
   const removeCard = (idToRemove: string) => {
     if (isGameStarted) return;
 
-    SoundFunctions.PlaySound_Game("card_remove");
+    SoundFunctions.PlaySound("card_remove");
 
     const removeId = list.filter((item) => item.menu_id !== idToRemove);
     if (!removeId) return;
@@ -142,7 +146,7 @@ export const Game_Menus = ({
   };
 
   const handleCloseCardsMenu = () => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     GameFunctions.gameCards_menu(false);
   };
 

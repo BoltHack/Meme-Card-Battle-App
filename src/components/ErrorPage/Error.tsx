@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-// import { Link } from "react-router-dom";
 
 import styles from "./Card.Error.module.css";
 

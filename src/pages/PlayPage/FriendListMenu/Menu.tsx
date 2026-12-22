@@ -115,7 +115,9 @@ export const FriendListMenu = ({ playerID }: Props) => {
   useEffect(() => {
     friendListTools.handleRemoveFriend = async (friendID: string) => {
       try {
-        const response = await axios.post(`${api.API_BACKEND_URL}/play/friend/remove/${friendID}`);
+        const response = await axios.post(
+          `${api.API_BACKEND_URL}/play/friend/remove/${friendID}`,
+        );
 
         if (Number(response.status) === 200) {
           setFriendsList((prevFriendsList) =>
@@ -189,7 +191,7 @@ export const FriendListMenu = ({ playerID }: Props) => {
   };
 
   const handleChangeFriendsCategory = async (category: string) => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     setFriendsCategory(category);
   };
 

@@ -2,20 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { io, Socket } from "socket.io-client";
+import { io } from "socket.io-client";
 import Cookies from "js-cookie";
 import api from "../api/api";
-
-// import api from "../api/api.ts";
 
 axios.defaults.withCredentials = true;
 axios.defaults.headers.common["api-access"] = "true";
 axios.defaults.headers.common["ngrok-skip-browser-warning"] = "true";
 axios.defaults.headers.common["skip_zrok_interstitial"] = "true";
-
-// const socket: Socket = io(api.API_BACKEND_URL, {
-//   autoConnect: false,
-// });
 
 interface ErrorState {
   code: number;
@@ -34,13 +28,6 @@ export default function usePageRender<T extends Record<string, any>>(
 
   const [trigger, setTrigger] = useState(0);
 
-  // const socket = useMemo(() => {
-  //   return io(api.API_SOCKET_URL, {
-  //     autoConnect: false,
-  //     transports: ["websocket"],
-  //   });
-  // }, []);
-
   const socket = useMemo(() => {
     return io(api.API_SOCKET_URL, {
       autoConnect: false,
@@ -57,14 +44,11 @@ export default function usePageRender<T extends Record<string, any>>(
   useEffect(() => {
     if (!isEnabled || !url) return;
 
-    const active_tab = sessionStorage.getItem("active_tab");
-
     const active_session = sessionStorage.getItem("active_session");
     const active_session_cookies = Cookies.get("active_session");
 
-    if (!active_session && !active_session_cookies && !active_tab) {
-      return;
-    }
+    if (!active_session && !active_session_cookies) return;
+    
 
     const controller = new AbortController();
     setLoading(true);
@@ -85,7 +69,6 @@ export default function usePageRender<T extends Record<string, any>>(
         console.log("trigger", trigger);
       })
       .catch((err) => {
-        // if (axios.isCancel(err) || err.name === "") {
         if (
           axios.isCancel(err) ||
           err.name === "CanceledError" ||
@@ -95,16 +78,11 @@ export default function usePageRender<T extends Record<string, any>>(
           return;
         }
 
-        const errorMessage =
-          err.response?.data?.error || err.message;
+        const errorMessage = err.response?.data?.error || err.message;
         const status = err.response?.status;
 
         if (status === 401) {
-          if (!window.location.pathname.startsWith("/admin/")) {
-            navigate("/auth/sign-in");
-          } else {
-            setError({ code: 404, message: "Страница не найдена." });
-          }
+          navigate("/auth/sign-in");
           return;
         }
 
@@ -126,8 +104,7 @@ export default function usePageRender<T extends Record<string, any>>(
         if (!status || status >= 500) {
           setError({
             code: status || 502,
-            message:
-              "Сервер временно недоступен. Повторите попытку позже.",
+            message: "Сервер временно недоступен. Повторите попытку позже.",
           });
           return;
         }
