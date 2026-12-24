@@ -427,7 +427,7 @@ export const PlayPage = () => {
           avatar: inviterData.avatar,
         });
         setInviteMenu(true);
-        SoundFunctions.PlaySound("play", "battle_invite");
+        SoundFunctions.PlaySound("notification", "battle_invite");
       }
 
       if (notificationTimeoutRef.current)

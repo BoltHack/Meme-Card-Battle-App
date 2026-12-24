@@ -41,7 +41,6 @@ export const MainPage = ({ isGameFound }: Props) => {
     SoundFunctions.PlaySound("button", "btn_click_v6");
     SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
     SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
-    // SoundFunctions.fixedVolumeSound("play", "btn_click_v4", 0.5);
     setIsClosing(false);
     setIsOpen(true);
   };

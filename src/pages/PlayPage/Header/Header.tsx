@@ -26,8 +26,7 @@ export const Header = ({ activeTab, userInfo }: Props) => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "F11") {
         e.preventDefault();
-        SoundFunctions.fixedVolumeSound("play", "toggle_screen", 0.5);
-
+        
         if (!document.fullscreenElement) {
           document.documentElement
             .requestFullscreen()
@@ -47,6 +46,7 @@ export const Header = ({ activeTab, userInfo }: Props) => {
         setIsFullScreen(false);
         document.querySelector("main")?.classList.remove("is-fullscreen");
       }
+      SoundFunctions.fixedVolumeSound("play", "toggle_screen", 0.5);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -60,7 +60,6 @@ export const Header = ({ activeTab, userInfo }: Props) => {
 
   const toggleFullscreen = () => {
     SoundFunctions.PlaySound("button", "btn_click_v2");
-    SoundFunctions.fixedVolumeSound("play", "toggle_screen", 0.5);
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch((err) => {
         console.error(
