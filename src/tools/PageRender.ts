@@ -48,7 +48,6 @@ export default function usePageRender<T extends Record<string, any>>(
     const active_session_cookies = Cookies.get("active_session");
 
     if (!active_session && !active_session_cookies) return;
-    
 
     const controller = new AbortController();
     setLoading(true);
@@ -155,5 +154,5 @@ export default function usePageRender<T extends Record<string, any>>(
     };
   }, [data, socket]);
 
-  return { data, loading, error, socket, url, refetch };
+  return { data, loading, error, socket, refetch };
 }

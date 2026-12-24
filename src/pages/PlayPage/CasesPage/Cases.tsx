@@ -86,7 +86,8 @@ export const CasesPage = () => {
     if (caseId === currentCase) return;
 
     setCurrentCase(caseId);
-    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v2", 0.5);
   };
 
   const getCaseContent = async (case_id: string) => {

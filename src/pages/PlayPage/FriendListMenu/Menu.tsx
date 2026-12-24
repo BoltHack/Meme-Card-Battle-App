@@ -191,7 +191,8 @@ export const FriendListMenu = ({ playerID }: Props) => {
   };
 
   const handleChangeFriendsCategory = async (category: string) => {
-    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v2", 0.5);
     setFriendsCategory(category);
   };
 
