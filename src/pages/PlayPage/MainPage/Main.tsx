@@ -30,7 +30,8 @@ export const MainPage = ({ isGameFound }: Props) => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const findGame = (type: string) => {
-    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.PlaySound("button", "btn_click_v6");
     playFunctions.foundGame(type);
     setIsOpen(false);
   };
@@ -41,7 +42,6 @@ export const MainPage = ({ isGameFound }: Props) => {
     SoundFunctions.PlaySound("button", "btn_click_v6");
     SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
     SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
-    // SoundFunctions.fixedVolumeSound("play", "btn_click_v4", 0.5);
     setIsClosing(false);
     setIsOpen(true);
   };

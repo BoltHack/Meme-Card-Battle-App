@@ -136,7 +136,7 @@ export const PlayPage = () => {
           player_id: data?.id,
         });
 
-        SoundFunctions.PlaySound("game_searching_menu_open");
+        SoundFunctions.PlaySound("play", "game_searching_menu_open");
         gameFoundTimerStart();
       } else if (type === "cancel") {
         setIsGameSearchMenu(false);
@@ -151,7 +151,7 @@ export const PlayPage = () => {
           player_id: data?.id,
         });
 
-        SoundFunctions.PlaySound("game_searching_menu_close");
+        SoundFunctions.PlaySound("play", "game_searching_menu_close");
       } else {
         setIsGameSearchMenu(false);
 
@@ -427,7 +427,7 @@ export const PlayPage = () => {
           avatar: inviterData.avatar,
         });
         setInviteMenu(true);
-        SoundFunctions.PlaySound("play", "battle_invite");
+        SoundFunctions.PlaySound("notification", "battle_invite");
       }
 
       if (notificationTimeoutRef.current)

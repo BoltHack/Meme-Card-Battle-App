@@ -23,11 +23,6 @@ import usePageRender from "../../../tools/PageRender.ts";
 import { ErrorPage } from "../../../components/ErrorPage/Error.tsx";
 import { LoadingPage } from "../../../components/LoadingPage/Loading.tsx";
 
-// const socket: Socket = io(api.API_SOCKET_URL, {
-//   autoConnect: false,
-//   transports: ["websocket"],
-// });
-
 const socket = io(api.API_BACKEND_URL, {
   autoConnect: false,
   transports: ["polling", "websocket"],
@@ -62,18 +57,6 @@ interface CardData {
 
   _id: string;
 }
-
-// interface CardsPost {
-//   id: string;
-//   name: string;
-//   description: string;
-//   avatar: string;
-//   lvl: number;
-//   rarity: string;
-//   damage: number;
-//   protection: number;
-//   power_slot: number;
-// }
 
 interface PlayerCardsResponse {
   cards_data?: CardData | CardData[];
@@ -313,7 +296,6 @@ export const GamePage = ({ game_type, game_key }: Props) => {
     boolean | false
   >(false);
 
-  // const [versusCards, setVersusCards] = useState<CardsPost[]>([]);
   const [versusCards, setVersusCards] = useState<any>(null);
   const [isVersus, setIsVersus] = useState<boolean | false>(false);
 
@@ -358,7 +340,6 @@ export const GamePage = ({ game_type, game_key }: Props) => {
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();
-      // event.returnValue = '';
     };
 
     window.addEventListener("beforeunload", handleBeforeUnload);
@@ -411,13 +392,6 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       }, 1000);
 
       socket.emit("game_start", game_type);
-
-      // if (
-      //   game_type === "player_bot" ||
-      //   game_type === "player_player"
-      // ) {
-      //   socket.emit("game_start", game_type);
-      // }
     };
 
     if (socket.connected) {
@@ -537,12 +511,8 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       versusTimerRef.current = setTimeout(() => {
         setIsVersus(true);
       }, 500);
-      // setTimeout(() => setIsVersus(true), 500);
 
       console.log("formattedCardsInfo", formattedCardsInfo);
-
-      // toast.dismiss();
-      // toast.success("Игроки выбрали свои карты!");
     });
 
     socket.on("error_handler", (message) => {
@@ -554,12 +524,8 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         0.4,
       );
 
-      // if (bodyLoader) {
       setBodyLoader(false);
-      // }
-      // if (readyStateLoading) {
       setReadyStateLoading(false);
-      // }
     });
 
     socket.on("game_error", (type) => {
@@ -576,18 +542,6 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       if (action === "card_selected") {
         setActiveEnemyCard(true);
         setEnemyHandList((prevCount) => prevCount - 1);
-
-        // setEnemyHandList((prevList) => {
-        //   const lastIndex = prevList.length - 1;
-
-        //   if (lastIndex < 0) return prevList;
-
-        //   const updatedList = prevList.filter(
-        //     (_, index) => index !== lastIndex,
-        //   );
-
-        //   return updatedList;
-        // });
       } else if (action === "battle_card_selected") {
         setEnemyHandList((prevCount) => prevCount + 1);
       }
@@ -666,7 +620,6 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         return;
       }
       if (type === "clear") {
-        // setHandList(handList.filter(item => item.menu_id !== useCardIdRef));
         setActiveEnemyCard(false);
         setActivePlayerCard(null);
         return;
@@ -710,7 +663,6 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       socket.off("game_cards_selected_result");
       socket.off("check_user_ready_state_client", handleReadyState);
       socket.off("connect", sendInitialData);
-      // socket.disconnect();
       clearTimeout(joinTimer);
       clearTimeout(cardsTimer);
       console.log("Сокет (game) отключен, подписки сняты.");

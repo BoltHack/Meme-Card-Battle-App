@@ -24,7 +24,7 @@ export const ErrorPage = ({ error }: ErrorData) => {
         <h1>{code}</h1>
         <h2>Произошла ошибка</h2>
         <p>{message}</p>
-        <a href="/play">На главную</a>
+        <a href="/play">Обновить</a>
       </div>
     </div>
   );
